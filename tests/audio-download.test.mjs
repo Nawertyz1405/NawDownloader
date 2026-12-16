@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {prepareAudioDownload,AudioDownloadError} from '../src/audio-download.mjs';
+const noWeb=async()=>{throw Object.assign(new Error('web disabled'),{code:'WEB_DISABLED'})};
 
 const clean='https://www.tiktok.com/@author/video/123456789';
 const resolve=async url=>({ok:true,url,detectedType:'video'});
@@ -15,7 +16,7 @@ test('M4A audio endpoint creates bounded file with controlled filename',async()=
   const file=opts.output.replace('%(ext)s','m4a');
   await writeFile(file,Buffer.alloc(2048,0x55));
  };
- const result=await prepareAudioDownload(clean,'tiktok',{executor,resolve});
+ const result=await prepareAudioDownload(clean,'tiktok',{executor,resolve,tiktokFetch:noWeb});
  assert.equal(invoked,true);
  assert.equal(result.mime,'audio/mp4');
  assert.equal(result.filename,'NawDownloader-audio.m4a');
@@ -32,12 +33,12 @@ test('photo albums cannot be misclassified as audio videos',async()=>{
 });
 test('upstream failure yields controlled error instead of leaking stdout',async()=>{
  const executor=async()=>{throw new Error('Login required: secret_cookie_should_not_appear')};
- await assert.rejects(()=>prepareAudioDownload(clean,'tiktok',{executor,resolve}),
+ await assert.rejects(()=>prepareAudioDownload(clean,'tiktok',{executor,resolve,tiktokFetch:noWeb}),
   err=>err.code==='AUDIO_UPSTREAM_RESTRICTED'&&!err.message.includes('secret_cookie'));
 });
 test('audio rejects output larger than 25MB',async()=>{
  const executor=async(url,opts)=>{await writeFile(opts.output.replace('%(ext)s','m4a'),Buffer.alloc(25*1024*1024+1))};
- await assert.rejects(()=>prepareAudioDownload(clean,'tiktok',{executor,resolve}),
+ await assert.rejects(()=>prepareAudioDownload(clean,'tiktok',{executor,resolve,tiktokFetch:noWeb}),
   err=>err.code==='AUDIO_SIZE_INVALID');
 });
 
@@ -65,4 +66,14 @@ test('Douyin audio source retries twice and never runs blocked yt-dlp',async()=>
  }),e=>e.code==='AUDIO_DOUYIN_SOURCE_UNAVAILABLE');
  assert.equal(attempts,2);
  assert.equal(ytCalled,false);
+});
+
+test('TikTok audio falls back to the web playback MP4 + pure-JS M4A when yt-dlp/ffmpeg fail',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const video=readFileSync(new URL('./fixtures/av-interleaved.mp4',import.meta.url));
+ const failing=async()=>{throw Object.assign(new Error('ffmpeg not found'),{stderr:'ffprobe and ffmpeg not found'})};
+ const result=await prepareAudioDownload('https://www.tiktok.com/@a/video/1234567','tiktok',{executor:failing,
+  resolve:async x=>({ok:true,url:x,detectedType:'video'}),tiktokFetch:async()=>({data:new Uint8Array(video)})});
+ assert.equal(result.mime,'audio/mp4');
+ assert.equal(result.data.toString('latin1',8,12),'M4A ');
 });

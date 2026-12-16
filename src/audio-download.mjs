@@ -7,6 +7,9 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {downloadDouyinPlayback} from './douyin-original.mjs';
 import {resolveShareLink} from './share-links.mjs';
+import {extractM4a,M4aError} from './m4a.mjs';
+import {downloadTikTokVideo} from './tiktok-video.mjs';
+import {GENERIC_VIDEO_PLATFORMS} from './social-inspect.mjs';
 
 const MAX_BYTES=25*1024*1024;
 let busy=false;
@@ -27,8 +30,22 @@ export async function convertDouyinMp4ToM4a(bytes,folder){
   throw new AudioDownloadError('AUDIO_SIZE_INVALID','Âm thanh Douyin không hợp lệ hoặc vượt 25 MB.');
  return readFile(output);
 }
-export async function prepareAudioDownload(url,platform,{executor,resolve=resolveShareLink,douyinFetch=downloadDouyinPlayback,convert=convertDouyinMp4ToM4a}={}){
- if(!['tiktok','douyin','facebook'].includes(platform))
+// Copies the original AAC track without re-encoding (pure JS); ffmpeg is only a fallback for layouts the
+// extractor does not handle (fragmented MP4). Keeps the source quality instead of a 192 kbps re-encode.
+export async function mp4ToM4a(bytes,folder,{ffmpeg=convertDouyinMp4ToM4a}={}){
+ try{
+  const out=extractM4a(bytes,{maxBytes:MAX_BYTES});
+  if(out.length<100)throw new AudioDownloadError('AUDIO_SIZE_INVALID','Âm thanh không hợp lệ.');
+  return Buffer.from(out.buffer,out.byteOffset,out.byteLength);
+ }catch(e){
+  if(e instanceof M4aError&&e.code==='M4A_NO_AUDIO')throw new AudioDownloadError('AUDIO_TRACK_MISSING','Video không có âm thanh.');
+  if(e instanceof M4aError&&e.code==='M4A_TOO_LARGE')throw new AudioDownloadError('AUDIO_SIZE_INVALID','Âm thanh vượt 25 MB.');
+  if(e instanceof AudioDownloadError)throw e;
+  return ffmpeg(bytes,folder);
+ }
+}
+export async function prepareAudioDownload(url,platform,{executor,resolve=resolveShareLink,douyinFetch=downloadDouyinPlayback,convert=mp4ToM4a,tiktokFetch=downloadTikTokVideo}={}){
+ if(!['tiktok','douyin',...GENERIC_VIDEO_PLATFORMS].includes(platform))
   throw new AudioDownloadError('AUDIO_PLATFORM_UNSUPPORTED','Nền tảng chưa hỗ trợ tách âm thanh.');
  if(busy)throw new AudioDownloadError('AUDIO_BUSY','Máy chủ miễn phí đang xử lý một tệp âm thanh khác.',429);
  const link=new URL(url);
@@ -63,9 +80,17 @@ export async function prepareAudioDownload(url,platform,{executor,resolve=resolv
    throw new AudioDownloadError('AUDIO_DOUYIN_SOURCE_UNAVAILABLE',
       'Máy chủ chưa lấy được video phát gốc Douyin để tách M4A ('+lastCode+').');
   }
+  // TikTok without yt-dlp/ffmpeg: playback MP4 from the web page, AAC track copied by src/m4a.mjs.
+  const tiktokWeb=async()=>{
+   const video=await tiktokFetch(target);
+   const audio=await convert(Buffer.from(video.data.buffer,video.data.byteOffset,video.data.byteLength),directory);
+   return {data:audio,filename:'NawDownloader-audio.m4a',mime:'audio/mp4'};
+  };
   let execute=executor;
   if(!execute){try{({default:execute}=await import('youtube-dl-exec'))}
-   catch{throw new AudioDownloadError('AUDIO_TOOL_MISSING','Chưa cài công cụ xử lý âm thanh trên Render.',503)}}
+   catch{
+    if(platform==='tiktok'){try{return await tiktokWeb()}catch{}}
+    throw new AudioDownloadError('AUDIO_TOOL_MISSING','Chưa cài công cụ xử lý âm thanh trên Render.',503)}}
   // Output path is controlled by us; never derived from the remote title.
   const output=join(directory,'naw-audio.%(ext)s');
   try{
@@ -77,6 +102,7 @@ export async function prepareAudioDownload(url,platform,{executor,resolve=resolv
    const diagnostic=String(e?.stderr||e?.message||'');
    const code=/ffmpeg|ffprobe|not found/i.test(diagnostic)?'AUDIO_FFMPEG_MISSING':
     /429|403|login|cookies|private|sign in/i.test(diagnostic)?'AUDIO_UPSTREAM_RESTRICTED':'AUDIO_EXTRACTION_FAILED';
+   if(platform==='tiktok'){try{return await tiktokWeb()}catch{}}
    throw new AudioDownloadError(code,code==='AUDIO_FFMPEG_MISSING'?
      'Render chưa có ffmpeg để xuất M4A.':'Không thể tách âm thanh từ bài đăng công khai này.');
   }

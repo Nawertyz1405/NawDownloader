@@ -20,7 +20,7 @@ test('normalize an Instagram carousel and leave downloading disabled',()=>{
  assert.equal(data.items.every(i=>i.downloadable===false),true);
  assert.equal(data.watermarkVerified,false);
 });
-test('rank highest quality Facebook metadata without exposing media URL',async()=>{
+test('rank highest quality Facebook metadata, mark it downloadable, never expose the media URL',async()=>{
  const extractor=async()=>({id:'fb1',title:'Test',thumbnail:'https://example.org/thumb.jpg',formats:[
   {format_id:'sd',vcodec:'h264',height:480,tbr:800,url:'https://example.org/sd.mp4'},
   {format_id:'hd',vcodec:'h264',height:1080,tbr:2000,url:'https://example.org/hd.mp4'}
@@ -28,7 +28,8 @@ test('rank highest quality Facebook metadata without exposing media URL',async()
  const data=await inspectSocialMedia('https://www.facebook.com/reel/123','facebook',extractor);
  assert.equal(data.ok,true);
  assert.equal(data.items[0].highestAvailableHeight,1080);
- assert.equal(data.items[0].downloadable,false);
+ // Facebook adds no platform watermark: the video can be fetched through /api/download/video (v0.7).
+ assert.equal(data.items[0].downloadable,true);
  assert.equal(JSON.stringify(data).includes('hd.mp4'),false);
 });
 test('fail closed for Instagram login wall',async()=>{

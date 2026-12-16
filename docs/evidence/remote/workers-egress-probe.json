@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-12-17",
+  "purpose": "Check whether the yt-dlp-free web path (src/tiktok-video.mjs logic) can reach TikTok/Douyin from Cloudflare's network, since the sandbox cannot reach those hosts.",
+  "method": "Temporary Worker naw-probe-temp deployed via the Cloudflare API, fetched once from the public internet, then DELETED (verified: account scripts afterwards = ai, m, naw-downloader-edge). Only 1 KB ranges of media were requested.",
+  "inputs": { "tiktokVideo": "https://www.tiktok.com/@fps_wallpaper/video/7441392623589412139", "tiktokShortLink": "https://vt.tiktok.com/ZSsTpTc3p/", "douyinShortLink": "https://v.douyin.com/88Hp5953bwc/" },
+  "results": {
+    "tiktokPage": { "status": 200, "bytes": 411793, "__UNIVERSAL_DATA_FOR_REHYDRATION__": true, "videoDetail.statusCode": 0, "bitrateInfo": 5, "playAddr": true, "setCookies": ["ttwid", "tt_csrf_token", "tt_chain_token", "msToken"] },
+    "tiktokBestCandidate": { "height": 1920, "codec": "h265_hvc1", "bytes": 505104, "host": "v16-webapp-prime.tiktok.com" },
+    "tiktokMediaWithPageCookies": { "status": 206, "contentType": "video/mp4", "contentRange": "bytes 0-1023/505104", "box": "ftyp" },
+    "tiktokMediaWithoutCookies": { "status": 403, "contentType": "text/html" },
+    "tiktokShortLink": { "status": 301, "location": "www.tiktok.com/@…/photo/7690238124332649748 (photo post → photo flow)" },
+    "douyinShortLink": { "status": 302, "location": "www.iesdouyin.com/share/video/7715778196449753765/" },
+    "douyinSharePage": { "status": 200, "bytes": 70889, "_ROUTER_DATA": true, "play_addr": true },
+    "douyinMedia(playwm→play)": { "status": 206, "host": "v5-dy-ov-experiment.zjcdn.com", "contentType": "video/mp4", "contentRange": "bytes 0-1023/1384403", "box": "ftyp" }
+  },
+  "conclusions": [
+    "Cookie forwarding implemented in downloadTikTokVideo() is REQUIRED: same URL returns 403 without the page cookies and 206/ftyp with them.",
+    "TikTok best rendition can be HEVC (hvc1); iOS Photos plays HEVC natively, so it is kept.",
+    "Both TikTok and Douyin metadata + media are reachable from Workers with plain fetch, so a yt-dlp-free extractor on Workers is technically feasible for these two platforms (CPU fits Free: ~2.7 ms parse). Not switched in production: see docs/ARCHITECTURE.md §5."
+  ]
+}

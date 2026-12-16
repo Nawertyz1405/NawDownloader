@@ -2,7 +2,12 @@
 from pathlib import Path
 import plistlib, uuid
 
-API = 'https://naw-downloader-api.onrender.com/api/'
+import os
+# Backend used by the shortcut. Default stays Render (signed Beta 5 hash depends on it). To point a build at
+# the Cloudflare edge Worker: NAW_API_BASE=https://<worker>.workers.dev/api/ python3 ios/build.py
+API = os.environ.get('NAW_API_BASE', 'https://naw-downloader-api.onrender.com/api/')
+if not (API.startswith('https://') and API.endswith('/api/')):
+    raise SystemExit('NAW_API_BASE must be an https URL ending in /api/')
 A = []
 HAS_VALUE = 100
 IS_EMPTY = 101

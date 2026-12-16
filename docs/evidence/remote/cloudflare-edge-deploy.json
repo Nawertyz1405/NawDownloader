@@ -1,0 +1,68 @@
+{
+  "recordedAt": "2026-12-17",
+  "method": "Cloudflare API via the Cloudflare connector (PUT /accounts/{id}/workers/scripts/naw-downloader-edge, multipart module upload)",
+  "worker": "naw-downloader-edge",
+  "url": "https://naw-downloader-edge.<account>.workers.dev",
+  "bundle": {
+    "bytes": 25360,
+    "sha256": "b1b1d7b17a2b49688cbbedf6f692172478e4b2edab40e41913e6ee2ca42985a7",
+    "builtWith": "esbuild --bundle --format=esm cloudflare/src/index.mjs --loader:.html=text"
+  },
+  "deploy": {
+    "success": true,
+    "etag": "7b62a6d07626fc14b19e2e69d1e5ae07db281c930ef9654f8e670380c11444e0",
+    "workersDevEnabled": true,
+    "compatibility_date": "2026-11-01",
+    "bindings": [
+      "BACKEND_ORIGIN=https://naw-downloader-api.onrender.com (plain_text)"
+    ]
+  },
+  "checksFromPublicInternet": {
+    "GET /edge-health": {
+      "result": "PASS",
+      "body": {
+        "ok": true,
+        "edge": true,
+        "backendConfigured": true
+      }
+    },
+    "GET /preview": {
+      "result": "PASS",
+      "title": "Naw Downloader – Xem trước",
+      "note": "served by the Worker itself (new orange theme)"
+    },
+    "GET /api/capabilities": {
+      "result": "PASS (proxied)",
+      "note": "answered by the CURRENT Render production (old build): downloadReady=false, YouTube still listed"
+    },
+    "GET /health": {
+      "result": "PASS (proxied) on 2nd attempt",
+      "first": "fetch error while Render Free was cold-starting",
+      "second": {
+        "ok": true,
+        "version": "0.6.0",
+        "status": "online",
+        "downloadReady": false
+      }
+    },
+    "GET /api/diagnostic/tiktok": {
+      "result": "PASS",
+      "note": "blocked at the edge with a 4xx, never reaches the backend"
+    }
+  },
+  "conclusion": "Edge Worker deployed and serving. It fronts the existing Render production, which still runs 0.6.0; NawDownloader 0.7.0 is NOT deployed to Render (production switch requires owner approval). The iOS Shortcut still points to Render directly; nothing was switched.",
+  "redeploy": {
+    "reason": "preview.html: button min-height 44px (touch target)",
+    "method": "downloaded live script via GET /workers/scripts/naw-downloader-edge/content/v2, verified sha256 b1b1d7b1…85a7, applied the single CSS change, verified result sha256 equals local esbuild output, PUT",
+    "bundle": {
+      "bytes": 25376,
+      "sha256": "3e04defe4c5b00f2da966e37eac4718c5425e20a5180042b2ba12fab7d867f97"
+    },
+    "etag": "75698610360bcf7a5993a22a31fb04357a17746875fb893c42534132e2bd2fa3",
+    "success": true,
+    "postCheck": {
+      "GET /edge-health": "PASS {ok:true,edge:true,backendConfigured:true}",
+      "GET /preview": "PASS title 'Naw Downloader – Xem trước'"
+    }
+  }
+}

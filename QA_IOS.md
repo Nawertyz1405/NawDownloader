@@ -1,5 +1,10 @@
 # Naw Downloader trên iPhone • 14/12/2026
 
+## Backend 0.7.0 • 17/12/2026 (chưa deploy lên Render)
+
+Phím tắt Beta 5 không đổi và vẫn gọi Render 0.6.0. Mã 0.7.0 thêm đường tải video TikTok không qua yt-dlp, M4A thuần JS và giới hạn 12 lượt tải/phút/IP. Với Phím tắt, mỗi nhóm hai video tính một lượt, nên danh sách 24 nhóm trong một phút sẽ gặp 429. Phím tắt đã bỏ qua nhóm lỗi; khuyến nghị thêm thời gian chờ khi nhận 429 trong beta kế tiếp. Chưa thử trên iPhone. Xem `ACCEPTANCE_REPORT.md`.
+
+
 ## Beta 5 • Tải nhiều video
 
 [Bản đã ký](https://github.com/Nawertyz1405/NawDownloader/releases/download/ios-v0.1.0-beta.5/NawDownloader-signed.shortcut) • SHA-256 `3af9c7e0f82dac8d2fcd9c15a464dbb3c280064e760ba6eced6ca3165426e1b1`. Đã đối chiếu 475 tác vụ và chuỗi chứng thư. Backend triển khai trên Render từ main tại a4b305c. Giữ nguyên luồng đơn của Beta 4 và thêm lựa chọn gom video sau khi phân tích. Hàng đợi dùng bảng nhớ tạm cục bộ và chỉ gửi các URL đã lọc khi tải.

@@ -3,15 +3,15 @@
 <title>Naw Downloader – Xem trước</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#1c2130}
+*{box-sizing:border-box}body{margin:0;background:#f6f5f3;color:#1c2130}
 main{max-width:780px;margin:auto;padding:20px}header{display:flex;gap:12px;align-items:center}
-.logo{background:#385ce9;color:white;padding:13px;border-radius:14px;font-weight:800}
+.logo{background:#c2410c;color:white;padding:13px;border-radius:14px;font-weight:800}
 h1{font-size:24px;margin:0}small,.muted{color:#626d7e}
 section{background:white;padding:18px;border-radius:16px;margin-top:16px;box-shadow:0 1px 6px #0000000c}
 form{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
-input#url{flex:1;min-width:200px;border:1px solid #bec7d4;border-radius:10px;padding:12px;font-size:15px}
-button{cursor:pointer;border:0;background:#385ce9;color:#fff;border-radius:10px;padding:12px 16px;font-weight:650}
-button:disabled{background:#aeb7cb;cursor:not-allowed}
+input#url{flex:1;min-width:200px;border:1px solid #8a8580;border-radius:10px;padding:12px;font-size:15px}
+button{cursor:pointer;border:0;background:#c2410c;color:#fff;border-radius:10px;padding:12px 16px;min-height:44px;font-weight:650}
+button:disabled{background:#b8b2ac;cursor:not-allowed}
 .status{white-space:pre-wrap;color:#485366;margin:10px 0}.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .media{border:1px solid #e4e7ee;padding:8px;border-radius:11px;position:relative}
 .media img{width:100%;height:148px;object-fit:cover;background:#f4f5fa;border-radius:8px}
@@ -19,14 +19,14 @@ button:disabled{background:#aeb7cb;cursor:not-allowed}
 .media p{font-size:12px;margin:5px 0}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #downloadBar{position:sticky;top:8px;z-index:10;background:#fff;box-shadow:0 3px 15px #00000017;border-radius:12px;margin:12px 0;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #downloadBar[hidden]{display:none}#downloadBar button{flex:1;min-width:155px}
-#downloadBar #sharePhotos{background:#23855c}
+#downloadBar #sharePhotos{background:#1e6b4a}
 @media(max-width:480px){#downloadBar{top:6px}#downloadBar button{min-width:130px;padding:12px 10px;font-size:14px}}
-.mode[hidden]{display:none}.mode{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.mode label{background:#f3f6ff;border:1px solid #d8e1ff;padding:10px;border-radius:10px;cursor:pointer}.mode input{accent-color:#385ce9}.error{color:#a1202d} .tag{font-size:12px;border-radius:6px;padding:3px 6px;background:#f1f2f6}
+.mode[hidden]{display:none}.mode{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.mode label{background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:10px;cursor:pointer}.mode input{accent-color:#c2410c}.error{color:#a1202d} .tag{font-size:12px;border-radius:6px;padding:3px 6px;background:#f1f2f6}
 </style></head>
 <body><main>
 <header><span class="logo">NAW</span><div><h1>Naw Downloader</h1></div></header>
 <section><strong>Nhập liên kết bài đăng</strong>
-<form id="form"><input id="url" type="text" placeholder="Dán link TikTok, Douyin, Facebook, Threads..." required maxlength="4096" autocomplete="off"><button type="button" id="paste">📋 Dán</button></form>
+<form id="form"><input id="url" type="text" placeholder="Dán link TikTok, Douyin, Facebook, X, Bilibili..." aria-label="Liên kết bài đăng" required maxlength="4096" autocomplete="off"><button type="button" id="paste">📋 Dán</button></form>
 <div class="mode" id="modeOptions" role="group" aria-label="Chọn định dạng tải" hidden><label><input type="radio" name="mode" value="video" checked> 🎬 Video chất lượng cao nhất</label><label><input type="radio" name="mode" value="audio"> 🎵 Âm thanh M4A</label><label><input type="radio" name="mode" value="images"> 🖼️ Chọn ảnh</label></div>
 <div id="selection" class="muted" style="margin:12px 0"></div>
 <div id="status" class="status" role="status"></div></section>
@@ -76,7 +76,7 @@ input.addEventListener('input',()=>{
 let photos=[];let lastData=null;let inspectedUrl=null;let preparingPhotos=false;let pendingShare=null;let selectedImageIndices=[];let pendingShareCount=0;const sharePhotos=document.querySelector('#sharePhotos'),downloadBar=document.querySelector('#downloadBar');const modeOptions=document.querySelector('#modeOptions');const radios=Object.fromEntries([...document.querySelectorAll('input[name="mode"]')].map(r=>[r.value,r]));
 function chooseKind(kind){const photo=kind==='image';sharePhotos.hidden=true;downloadBar.hidden=false;pendingShare=null;document.querySelector('#download').hidden=false;modeOptions.hidden=false;radios.images.closest('label').hidden=!photo;radios.video.closest('label').hidden=photo;radios.audio.closest('label').hidden=photo;radios[photo?'images':'video'].checked=true;setMode()}
 
-function setMode(){const mode=document.querySelector('input[name="mode"]:checked').value;const d=lastData;const names={video:'Video chất lượng cao nhất',audio:'Âm thanh M4A',images:'Album ảnh'};const supported=d&&['tiktok','douyin','facebook'].includes(d.platform)&&d.items?.some(x=>x.kind==='video');const audioReady=mode==='audio'&&supported;const videoReady=mode==='video'&&supported;const photoReady=mode==='images'&&!preparingPhotos&&!!d?.snapshotId&&photos.some(p=>p.checked&&!p.disabled);const download=document.querySelector('#download');download.disabled=!(audioReady||videoReady||photoReady);download.textContent=audioReady?'Tải âm thanh M4A':videoReady?'Tải video không logo':photoReady?'⬇️ Tải '+photos.filter(p=>p.checked).length+' ảnh':'Chọn ảnh để tải';document.querySelector('#selection').textContent='Đã chọn: '+names[mode]+'. '+(audioReady?'Có thể thử tách âm thanh từ video công khai; tùy khả năng truy cập của máy chủ.':videoReady?'Ưu tiên nguồn phát '+(d.platform==='douyin'?'Douyin':d.platform==='facebook'?'Facebook':'TikTok')+' không logo ở chất lượng cao nhất khả dụng. Không dùng bản gắn watermark.':(photoReady&&d?.platform==='tiktok'&&d.items?.some(x=>x.originalSourceKind==='imagePost.imageURL')?
+function setMode(){const mode=document.querySelector('input[name="mode"]:checked').value;const d=lastData;const names={video:'Video chất lượng cao nhất',audio:'Âm thanh M4A',images:'Album ảnh'};const supported=d&&['tiktok','douyin','facebook','x','pinterest','bilibili','xiaohongshu','snapchat'].includes(d.platform)&&d.items?.some(x=>x.kind==='video');const audioReady=mode==='audio'&&supported;const videoReady=mode==='video'&&supported;const photoReady=mode==='images'&&!preparingPhotos&&!!d?.snapshotId&&photos.some(p=>p.checked&&!p.disabled);const download=document.querySelector('#download');download.disabled=!(audioReady||videoReady||photoReady);download.textContent=audioReady?'Tải âm thanh M4A':videoReady?'Tải video không logo':photoReady?'⬇️ Tải '+photos.filter(p=>p.checked).length+' ảnh':'Chọn ảnh để tải';document.querySelector('#selection').textContent='Đã chọn: '+names[mode]+'. '+(audioReady?'Có thể thử tách âm thanh từ video công khai; tùy khả năng truy cập của máy chủ.':videoReady?'Ưu tiên nguồn phát '+(d.platform==='douyin'?'Douyin':d.platform==='facebook'?'Facebook':'TikTok')+' không logo ở chất lượng cao nhất khả dụng. Không dùng bản gắn watermark.':(photoReady&&d?.platform==='tiktok'&&d.items?.some(x=>x.originalSourceKind==='imagePost.imageURL')?
 'Đã nhận diện ảnh gốc TikTok. Nhấn Chuẩn bị ảnh để chia sẻ sang Ảnh trên iPhone.':
 (photoReady&&d?.platform==='douyin'&&d.items?.some(x=>x.originalSourceKind==='douyin-post-image')? 'Đã tìm thấy nguồn ảnh của bài Douyin. Tải ảnh theo danh sách vừa phân tích, không cần đọc lại Douyin.':'Chỉ tải khi tìm được nguồn ảnh gốc, không dùng ảnh thu nhỏ.')));}
 document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener('change',()=>{

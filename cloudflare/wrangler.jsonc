@@ -1,0 +1,10 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "naw-downloader-edge",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": false }],
+  "vars": { "BACKEND_ORIGIN": "https://naw-downloader-api.onrender.com" },
+  "observability": { "enabled": true }
+}

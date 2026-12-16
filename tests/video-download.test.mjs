@@ -4,6 +4,8 @@ import {writeFile} from 'node:fs/promises';
 import {chooseNoWatermarkFormat,prepareVideoDownload} from '../src/video-download.mjs';
 const url='https://www.tiktok.com/@creator/video/12345';
 const resolve=async x=>({ok:true,url:x,detectedType:'video'});
+// Hermetic: the TikTok web fallback must not reach the network in these yt-dlp tests.
+const noWeb=async()=>{const e=new Error('web disabled');e.code='WEB_DISABLED';throw e};
 const formats=[
  {format_id:'watermarked',format_note:'Download watermarked',vcodec:'h264',height:2160},
  {format_id:'clean-720',format_note:'Without watermark',vcodec:'h264',height:720,tbr:1500},
@@ -16,7 +18,7 @@ test('rank highest clean format, ignoring watermarked 4K and audio',()=>{
 });
 test('metadata without explicit no-watermark evidence must be rejected',async()=>{
  const execute=async()=>({formats:[{format_id:'h264-1080',vcodec:'h264',height:1080}]});
- await assert.rejects(()=>prepareVideoDownload(url,'tiktok',{executor:execute,resolve}),
+ await assert.rejects(()=>prepareVideoDownload(url,'tiktok',{executor:execute,resolve,tiktokFetch:noWeb}),
   e=>e.code==='VIDEO_NO_CLEAN_SOURCE');
 });
 test('clean video download selects 1080p mp4 and fixed file name',async()=>{
@@ -28,7 +30,7 @@ test('clean video download selects 1080p mp4 and fixed file name',async()=>{
   assert.equal(options.noPlaylist,true);
   await writeFile(options.output.replace('%(ext)s','mp4'),Buffer.alloc(1200,3));
  };
- const result=await prepareVideoDownload(url,'tiktok',{executor:execute,resolve});
+ const result=await prepareVideoDownload(url,'tiktok',{executor:execute,resolve,tiktokFetch:noWeb});
  assert.equal(pass,2);
  assert.equal(result.mime,'video/mp4');
  assert.equal(result.quality.height,1080);
@@ -37,7 +39,7 @@ test('clean video download selects 1080p mp4 and fixed file name',async()=>{
 test('do not download when metadata is watermarked only',async()=>{
  let attemptedDownload=false;
  const execute=async(u,opts)=>{if(opts.dumpSingleJson)return {formats:[formats[0]]};attemptedDownload=true};
- await assert.rejects(()=>prepareVideoDownload(url,'tiktok',{executor:execute,resolve}),
+ await assert.rejects(()=>prepareVideoDownload(url,'tiktok',{executor:execute,resolve,tiktokFetch:noWeb}),
   e=>e.code==='VIDEO_NO_CLEAN_SOURCE');
  assert.equal(attemptedDownload,false);
 });

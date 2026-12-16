@@ -1,0 +1,14 @@
+{
+  "name": "naw-downloader-edge",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "integration": "bash run-edge-integration.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

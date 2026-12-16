@@ -11,10 +11,17 @@ export function allowedImageSource(source){
  return url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&
    CDN.some(domain=>url.hostname===domain||url.hostname.endsWith('.'+domain));
 }
-function crc32(bytes){
+// CRC-32 (IEEE). Node >= 22.2 has a native zlib.crc32; otherwise a table-driven version.
+// The previous bit-by-bit loop cost ~2 s of CPU for a 2 × 20 MB video ZIP on Render (docs/PERFORMANCE.md).
+import * as zlib from 'node:zlib';
+const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+export function crc32Table(bytes){
  let crc=0xffffffff;
- for(const byte of bytes){crc^=byte;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ for(let i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xff]^(crc>>>8);
  return (crc^0xffffffff)>>>0;
+}
+export function crc32(bytes){
+ return typeof zlib.crc32==='function'?zlib.crc32(bytes)>>>0:crc32Table(bytes);
 }
 export function buildZip(files){
  const local=[],central=[];let offset=0;

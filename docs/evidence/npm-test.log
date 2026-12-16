@@ -1,0 +1,816 @@
+
+> naw-downloader@0.7.0 test
+> node --test
+
+TAP version 13
+# Subtest: M4A audio endpoint creates bounded file with controlled filename
+ok 1 - M4A audio endpoint creates bounded file with controlled filename
+  ---
+  duration_ms: 6.616846
+  type: 'test'
+  ...
+# Subtest: audio never allows unconfigured platforms
+ok 2 - audio never allows unconfigured platforms
+  ---
+  duration_ms: 0.388951
+  type: 'test'
+  ...
+# Subtest: photo albums cannot be misclassified as audio videos
+ok 3 - photo albums cannot be misclassified as audio videos
+  ---
+  duration_ms: 0.138852
+  type: 'test'
+  ...
+# Subtest: upstream failure yields controlled error instead of leaking stdout
+ok 4 - upstream failure yields controlled error instead of leaking stdout
+  ---
+  duration_ms: 3.02718
+  type: 'test'
+  ...
+# Subtest: audio rejects output larger than 25MB
+ok 5 - audio rejects output larger than 25MB
+  ---
+  duration_ms: 22.377057
+  type: 'test'
+  ...
+# Subtest: Douyin audio uses first-party playback MP4 and ffmpeg converter before yt-dlp
+ok 6 - Douyin audio uses first-party playback MP4 and ffmpeg converter before yt-dlp
+  ---
+  duration_ms: 1.753396
+  type: 'test'
+  ...
+# Subtest: Douyin audio source retries twice and never runs blocked yt-dlp
+ok 7 - Douyin audio source retries twice and never runs blocked yt-dlp
+  ---
+  duration_ms: 1.631758
+  type: 'test'
+  ...
+# Subtest: TikTok audio falls back to the web playback MP4 + pure-JS M4A when yt-dlp/ffmpeg fail
+ok 8 - TikTok audio falls back to the web playback MP4 + pure-JS M4A when yt-dlp/ffmpeg fail
+  ---
+  duration_ms: 2.999255
+  type: 'test'
+  ...
+# Subtest: allow Douyin CDN URLs and reject third-party hosts
+ok 9 - allow Douyin CDN URLs and reject third-party hosts
+  ---
+  duration_ms: 0.662826
+  type: 'test'
+  ...
+# Subtest: read Douyin play_addr from share page and exclude watermarked download_addr
+ok 10 - read Douyin play_addr from share page and exclude watermarked download_addr
+  ---
+  duration_ms: 1.567512
+  type: 'test'
+  ...
+# Subtest: download real source-shaped MP4 from Douyin share page
+ok 11 - download real source-shaped MP4 from Douyin share page
+  ---
+  duration_ms: 1.730725
+  type: 'test'
+  ...
+# Subtest: never accept cover thumbnail as playback video
+ok 12 - never accept cover thumbnail as playback video
+  ---
+  duration_ms: 1.339642
+  type: 'test'
+  ...
+# Subtest: video downloader uses Douyin direct source before blocked yt-dlp
+ok 13 - video downloader uses Douyin direct source before blocked yt-dlp
+  ---
+  duration_ms: 0.608949
+  type: 'test'
+  ...
+# Subtest: one photo repeated across three hydration locations counts as one
+ok 14 - one photo repeated across three hydration locations counts as one
+  ---
+  duration_ms: 2.772883
+  type: 'test'
+  ...
+# Subtest: do not merge distinct post images with images from unrelated hydration data
+ok 15 - do not merge distinct post images with images from unrelated hydration data
+  ---
+  duration_ms: 1.183985
+  type: 'test'
+  ...
+# Subtest: deduplicate URL variants sharing one photo identity inside canonical array
+ok 16 - deduplicate URL variants sharing one photo identity inside canonical array
+  ---
+  duration_ms: 0.252923
+  type: 'test'
+  ...
+# Subtest: preserve real 15 photo album without artificial count cap
+ok 17 - preserve real 15 photo album without artificial count cap
+  ---
+  duration_ms: 0.503615
+  type: 'test'
+  ...
+# Subtest: same Douyin CDN media path with different hosts, transforms and tokens appears once
+ok 18 - same Douyin CDN media path with different hosts, transforms and tokens appears once
+  ---
+  duration_ms: 0.727165
+  type: 'test'
+  ...
+# Subtest: Douyin post source is downloadable while display-only image is not
+ok 19 - Douyin post source is downloadable while display-only image is not
+  ---
+  duration_ms: 0.205864
+  type: 'test'
+  ...
+# [Douyin photo sources] slides {"hasRouter":true,"hasImages":false,"hasVideoInfo":false,"htmlBytes":163}
+# [Douyin photo sources] note {"hasRouter":true,"hasImages":false,"hasVideoInfo":false,"htmlBytes":163}
+# Subtest: parse embedded router data with nested braces
+ok 20 - parse embedded router data with nested braces
+  ---
+  duration_ms: 3.50842
+  type: 'test'
+  ...
+# Subtest: Douyin slideshow recognizes note image list in router data
+ok 21 - Douyin slideshow recognizes note image list in router data
+  ---
+  duration_ms: 0.796327
+  type: 'test'
+  ...
+# Subtest: invalid data cannot create fake media
+ok 22 - invalid data cannot create fake media
+  ---
+  duration_ms: 0.088029
+  type: 'test'
+  ...
+# Subtest: slideshow fallback tries slides first and returns all images
+ok 23 - slideshow fallback tries slides first and returns all images
+  ---
+  duration_ms: 0.899906
+  type: 'test'
+  ...
+# Subtest: photo route never reports video cover as a photo album
+ok 24 - photo route never reports video cover as a photo album
+  ---
+  duration_ms: 1.211168
+  type: 'test'
+  ...
+# Subtest: Douyin playback sources exclude download_addr and avoid cover URLs
+ok 25 - Douyin playback sources exclude download_addr and avoid cover URLs
+  ---
+  duration_ms: 0.360001
+  type: 'test'
+  ...
+# Subtest: Douyin preview-only cannot become a playable video
+ok 26 - Douyin preview-only cannot become a playable video
+  ---
+  duration_ms: 0.375241
+  type: 'test'
+  ...
+# Subtest: rank highest resolution then FPS and bitrate
+ok 27 - rank highest resolution then FPS and bitrate
+  ---
+  duration_ms: 1.330596
+  type: 'test'
+  ...
+# Subtest: metadata alone never verifies watermark-free video
+ok 28 - metadata alone never verifies watermark-free video
+  ---
+  duration_ms: 0.114953
+  type: 'test'
+  ...
+# Subtest: reject implausible input shapes and ignore audio
+ok 29 - reject implausible input shapes and ignore audio
+  ---
+  duration_ms: 0.13552
+  type: 'test'
+  ...
+# Subtest: best format: progressive MP4 within 35 MB, else video+audio merge, else nothing
+ok 30 - best format: progressive MP4 within 35 MB, else video+audio merge, else nothing
+  ---
+  duration_ms: 0.760942
+  type: 'test'
+  ...
+# Subtest: X/Pinterest/Bilibili/Xiaohongshu/Snapchat videos are inspected via yt-dlp and marked downloadable
+ok 31 - X/Pinterest/Bilibili/Xiaohongshu/Snapchat videos are inspected via yt-dlp and marked downloadable
+  ---
+  duration_ms: 0.987651
+  type: 'test'
+  ...
+# Subtest: Bilibili part number is kept, other query strings are dropped
+ok 32 - Bilibili part number is kept, other query strings are dropped
+  ---
+  duration_ms: 0.651263
+  type: 'test'
+  ...
+# Subtest: YouTube stays unsupported with an explicit reason
+ok 33 - YouTube stays unsupported with an explicit reason
+  ---
+  duration_ms: 1.197951
+  type: 'test'
+  ...
+# Subtest: generic video download uses the merged selector and refuses hosts of another platform
+ok 34 - generic video download uses the merged selector and refuses hosts of another platform
+  ---
+  duration_ms: 10.756136
+  type: 'test'
+  ...
+# Subtest: Douyin 34-photo preview session preserves all 34 sources across download requests
+ok 35 - Douyin 34-photo preview session preserves all 34 sources across download requests
+  ---
+  duration_ms: 0.79376
+  type: 'test'
+  ...
+# Subtest: session cannot be reused for another link or platform
+ok 36 - session cannot be reused for another link or platform
+  ---
+  duration_ms: 0.135646
+  type: 'test'
+  ...
+# Subtest: refuse arbitrary user identifiers and unsuccessful inspections
+ok 37 - refuse arbitrary user identifiers and unsuccessful inspections
+  ---
+  duration_ms: 0.071771
+  type: 'test'
+  ...
+# [Instagram public graphql] [{"path":"/graphql/query","reason":"QUERY_REJECTED"},{"path":"/api/graphql","reason":"QUERY_REJECTED"}]
+# [Instagram public graphql] [{"path":"/graphql/query","status":401},{"path":"/api/graphql","reason":"NON_JSON"}]
+# Subtest: public GraphQL returns each carousel image in order at best resolution
+ok 38 - public GraphQL returns each carousel image in order at best resolution
+  ---
+  duration_ms: 1.066179
+  type: 'test'
+  ...
+# Subtest: reject incomplete album instead of showing only a cover
+ok 39 - reject incomplete album instead of showing only a cover
+  ---
+  duration_ms: 0.272879
+  type: 'test'
+  ...
+# Subtest: GraphQL fetch passes shortcode and respects canonical fixed endpoint
+ok 40 - GraphQL fetch passes shortcode and respects canonical fixed endpoint
+  ---
+  duration_ms: 2.126298
+  type: 'test'
+  ...
+# Subtest: reject GraphQL server errors without pretending media is available
+ok 41 - reject GraphQL server errors without pretending media is available
+  ---
+  duration_ms: 0.910168
+  type: 'test'
+  ...
+# Subtest: reject photo URL from mismatched shortcode
+ok 42 - reject photo URL from mismatched shortcode
+  ---
+  duration_ms: 0.117404
+  type: 'test'
+  ...
+# Subtest: fallback to /api/graphql when legacy endpoint returns HTML
+ok 43 - fallback to /api/graphql when legacy endpoint returns HTML
+  ---
+  duration_ms: 0.464725
+  type: 'test'
+  ...
+# Subtest: anonymous GraphQL HTTP 401 yields actionable upstream restriction
+ok 44 - anonymous GraphQL HTTP 401 yields actionable upstream restriction
+  ---
+  duration_ms: 0.4961
+  type: 'test'
+  ...
+# [Instagram public graphql] [{"path":"/graphql/query","reason":"NON_JSON"},{"path":"/api/graphql","reason":"NON_JSON"}]
+# [Instagram public graphql] [{"path":"/graphql/query","reason":"NON_JSON"},{"path":"/api/graphql","reason":"NON_JSON"}]
+# [Instagram photo diagnostic] [{"source":"graphql","error":"INSTAGRAM_GRAPHQL_NO_USABLE_METADATA"},{"source":"post","bytes":13,"hasMediaKeys":false,"images":0},{"source":"embed","bytes":13,"hasMediaKeys":false,"images":0}]
+# [Instagram public graphql] [{"path":"/graphql/query","status":403},{"path":"/api/graphql","status":403}]
+# [Instagram photo diagnostic] [{"source":"graphql","error":"INSTAGRAM_PUBLIC_SESSION_REQUIRED"},{"source":"post","http":403},{"source":"embed","http":403}]
+# Subtest: parse real album item URLs from nested sidecar and not cover alone
+ok 45 - parse real album item URLs from nested sidecar and not cover alone
+  ---
+  duration_ms: 3.178862
+  type: 'test'
+  ...
+# Subtest: return preview-only image selection without download URL
+ok 46 - return preview-only image selection without download URL
+  ---
+  duration_ms: 1.861372
+  type: 'test'
+  ...
+# Subtest: empty public data must not invent image
+ok 47 - empty public data must not invent image
+  ---
+  duration_ms: 0.702868
+  type: 'test'
+  ...
+# Subtest: read Instagram JSON wrapped inside additionalDataLoaded script
+ok 48 - read Instagram JSON wrapped inside additionalDataLoaded script
+  ---
+  duration_ms: 0.243039
+  type: 'test'
+  ...
+# Subtest: report restricted Instagram response rather than missing photo metadata
+ok 49 - report restricted Instagram response rather than missing photo metadata
+  ---
+  duration_ms: 0.398497
+  type: 'test'
+  ...
+# Subtest: recover post images from a mixed Instagram bootstrap script
+ok 50 - recover post images from a mixed Instagram bootstrap script
+  ---
+  duration_ms: 0.234533
+  type: 'test'
+  ...
+# Subtest: recover sidecar JSON when wrapped by other bootstrap fields
+ok 51 - recover sidecar JSON when wrapped by other bootstrap fields
+  ---
+  duration_ms: 0.157336
+  type: 'test'
+  ...
+# Subtest: read Instagram carousel_media with image_versions2 candidates and select largest available
+ok 52 - read Instagram carousel_media with image_versions2 candidates and select largest available
+  ---
+  duration_ms: 0.223899
+  type: 'test'
+  ...
+# Subtest: decode media stored as JSON string inside Instagram hydration
+ok 53 - decode media stored as JSON string inside Instagram hydration
+  ---
+  duration_ms: 0.285057
+  type: 'test'
+  ...
+# Subtest: HTTP, mocked CDN, preserve 1 selected indices
+ok 54 - HTTP, mocked CDN, preserve 1 selected indices
+  ---
+  duration_ms: 27.30472
+  type: 'test'
+  ...
+# Subtest: HTTP, mocked CDN, preserve 4 selected indices
+ok 55 - HTTP, mocked CDN, preserve 4 selected indices
+  ---
+  duration_ms: 6.941807
+  type: 'test'
+  ...
+# Subtest: HTTP, mocked CDN, preserve 15 selected indices
+ok 56 - HTTP, mocked CDN, preserve 15 selected indices
+  ---
+  duration_ms: 14.841837
+  type: 'test'
+  ...
+# Subtest: HTTP, mocked CDN, preserve 34 selected indices
+ok 57 - HTTP, mocked CDN, preserve 34 selected indices
+  ---
+  duration_ms: 22.000607
+  type: 'test'
+  ...
+# Subtest: invalid snapshot, URL mismatch and duplicate indices
+ok 58 - invalid snapshot, URL mismatch and duplicate indices
+  ---
+  duration_ms: 5.75643
+  type: 'test'
+  ...
+# Subtest: reject JSON masquerading as JPEG
+ok 59 - reject JSON masquerading as JPEG
+  ---
+  duration_ms: 3.513034
+  type: 'test'
+  ...
+# Subtest: map upstream TimeoutError and release busy lock
+ok 60 - map upstream TimeoutError and release busy lock
+  ---
+  duration_ms: 1.97452
+  type: 'test'
+  ...
+# Subtest: map upstream TypeError and release busy lock
+ok 61 - map upstream TypeError and release busy lock
+  ---
+  duration_ms: 3.573571
+  type: 'test'
+  ...
+# Subtest: video/audio reject stale or wrong-kind snapshots before contacting an upstream
+ok 62 - video/audio reject stale or wrong-kind snapshots before contacting an upstream
+  ---
+  duration_ms: 3.943736
+  type: 'test'
+  ...
+# Subtest: extractM4a copies every AAC packet unchanged from av-interleaved.mp4
+ok 63 - extractM4a copies every AAC packet unchanged from av-interleaved.mp4
+  ---
+  duration_ms: 2.758837
+  type: 'test'
+  ...
+# Subtest: extractM4a copies every AAC packet unchanged from av-faststart.mp4
+ok 64 - extractM4a copies every AAC packet unchanged from av-faststart.mp4
+  ---
+  duration_ms: 0.505504
+  type: 'test'
+  ...
+# Subtest: extractM4a points the single chunk offset at the mdat payload
+ok 65 - extractM4a points the single chunk offset at the mdat payload
+  ---
+  duration_ms: 0.376691
+  type: 'test'
+  ...
+# Subtest: extractM4a refuses fragmented MP4, files without audio and garbage with typed errors
+ok 66 - extractM4a refuses fragmented MP4, files without audio and garbage with typed errors
+  ---
+  duration_ms: 0.745425
+  type: 'test'
+  ...
+# Subtest: mp4ToM4a uses the pure-JS path and only calls ffmpeg for unsupported layouts
+ok 67 - mp4ToM4a uses the pure-JS path and only calls ffmpeg for unsupported layouts
+  ---
+  duration_ms: 6.169028
+  type: 'test'
+  ...
+# Subtest: reject private endpoints, unknown hosts, and similar deceptive hostnames
+ok 68 - reject private endpoints, unknown hosts, and similar deceptive hostnames
+  ---
+  duration_ms: 0.737508
+  type: 'test'
+  ...
+# Subtest: no verification means selected images never trigger a fetch
+ok 69 - no verification means selected images never trigger a fetch
+  ---
+  duration_ms: 0.860784
+  type: 'test'
+  ...
+# Subtest: download one independently verified image with strict JPEG signature
+ok 70 - download one independently verified image with strict JPEG signature
+  ---
+  duration_ms: 0.91079
+  type: 'test'
+  ...
+# Subtest: bundle two verified images into a readable ZIP
+ok 71 - bundle two verified images into a readable ZIP
+  ---
+  duration_ms: 1.510415
+  type: 'test'
+  ...
+# Subtest: no selection and duplicate selection rejected
+ok 72 - no selection and duplicate selection rejected
+  ---
+  duration_ms: 0.29753
+  type: 'test'
+  ...
+# Subtest: more than 12 selected photos is allowed when files are small and verified
+ok 73 - more than 12 selected photos is allowed when files are small and verified
+  ---
+  duration_ms: 1.189297
+  type: 'test'
+  ...
+# Subtest: allow first-party TikTok imagePost original without watermark flag
+ok 74 - allow first-party TikTok imagePost original without watermark flag
+  ---
+  duration_ms: 0.317027
+  type: 'test'
+  ...
+# Subtest: reject thumbnail-only and spoofed original source kinds
+ok 75 - reject thumbnail-only and spoofed original source kinds
+  ---
+  duration_ms: 0.256855
+  type: 'test'
+  ...
+# Subtest: Douyin first-party image-post original downloads without reinspection
+ok 76 - Douyin first-party image-post original downloads without reinspection
+  ---
+  duration_ms: 0.537101
+  type: 'test'
+  ...
+# Subtest: Douyin cover-only preview remains unavailable for photo download
+ok 77 - Douyin cover-only preview remains unavailable for photo download
+  ---
+  duration_ms: 0.340805
+  type: 'test'
+  ...
+# Subtest: preview JS parses and has one-tap Paste workflow
+ok 78 - preview JS parses and has one-tap Paste workflow
+  ---
+  duration_ms: 6.130316
+  type: 'test'
+  ...
+# Subtest: iPhone gallery share includes every checked photo and has no six-image cap
+ok 79 - iPhone gallery share includes every checked photo and has no six-image cap
+  ---
+  duration_ms: 1.908737
+  type: 'test'
+  ...
+# Subtest: select 15 photos yields exactly 15 files in one share payload
+ok 80 - select 15 photos yields exactly 15 files in one share payload
+  ---
+  duration_ms: 3.133092
+  type: 'test'
+  ...
+# Subtest: missing image must not open a partial share payload
+ok 81 - missing image must not open a partial share payload
+  ---
+  duration_ms: 3.246
+  type: 'test'
+  ...
+# Subtest: shortcut link opens preview and submits once with decoded URL
+ok 82 - shortcut link opens preview and submits once with decoded URL
+  ---
+  duration_ms: 1.364717
+  type: 'test'
+  ...
+# Subtest: fixed window: 20 inspections per minute per client, then 429 until the window resets
+ok 83 - fixed window: 20 inspections per minute per client, then 429 until the window resets
+  ---
+  duration_ms: 0.665089
+  type: 'test'
+  ...
+# Subtest: client key: first X-Forwarded-For address; loopback without proxy header is exempt
+ok 84 - client key: first X-Forwarded-For address; loopback without proxy header is exempt
+  ---
+  duration_ms: 0.181388
+  type: 'test'
+  ...
+# Subtest: HTTP: 13th download request in a minute from one client gets 429 with Retry-After; diagnostics are hidden
+ok 85 - HTTP: 13th download request in a minute from one client gets 429 with Retry-After; diagnostics are hidden
+  ---
+  duration_ms: 49.018404
+  type: 'test'
+  ...
+# Subtest: supported platforms
+ok 86 - supported platforms
+  ---
+  duration_ms: 0.871119
+  type: 'test'
+  ...
+# Subtest: reject private or dangerous URLs
+ok 87 - reject private or dangerous URLs
+  ---
+  duration_ms: 0.488757
+  type: 'test'
+  ...
+# Subtest: no automatic watermark fallback
+ok 88 - no automatic watermark fallback
+  ---
+  duration_ms: 0.146592
+  type: 'test'
+  ...
+# Subtest: four fixture links accepted and classified
+ok 89 - four fixture links accepted and classified
+  ---
+  duration_ms: 1.61156
+  type: 'test'
+  ...
+# Subtest: resolve Douyin short links to video and note
+ok 90 - resolve Douyin short links to video and note
+  ---
+  duration_ms: 0.84042
+  type: 'test'
+  ...
+# Subtest: reject Douyin redirects to unsafe hosts
+ok 91 - reject Douyin redirects to unsafe hosts
+  ---
+  duration_ms: 0.3121
+  type: 'test'
+  ...
+# Subtest: Chinese Douyin copy-share text extracts URL
+ok 92 - Chinese Douyin copy-share text extracts URL
+  ---
+  duration_ms: 0.199773
+  type: 'test'
+  ...
+# Subtest: platform detection never claims known type for bare short link
+ok 93 - platform detection never claims known type for bare short link
+  ---
+  duration_ms: 0.244374
+  type: 'test'
+  ...
+# [social inspection] instagram RESTRICTED Login required
+# Subtest: recognize video / multi-media post routes and reject hostile domains
+ok 94 - recognize video / multi-media post routes and reject hostile domains
+  ---
+  duration_ms: 2.486693
+  type: 'test'
+  ...
+# Subtest: normalize an Instagram carousel and leave downloading disabled
+ok 95 - normalize an Instagram carousel and leave downloading disabled
+  ---
+  duration_ms: 0.480649
+  type: 'test'
+  ...
+# Subtest: rank highest quality Facebook metadata, mark it downloadable, never expose the media URL
+ok 96 - rank highest quality Facebook metadata, mark it downloadable, never expose the media URL
+  ---
+  duration_ms: 0.835378
+  type: 'test'
+  ...
+# Subtest: fail closed for Instagram login wall
+ok 97 - fail closed for Instagram login wall
+  ---
+  duration_ms: 1.243409
+  type: 'test'
+  ...
+# Subtest: Threads public URL is accepted but not presented as verified download
+ok 98 - Threads public URL is accepted but not presented as verified download
+  ---
+  duration_ms: 1.293564
+  type: 'test'
+  ...
+# Subtest: Threads share link resolves to a post without fetching unrelated sites
+ok 99 - Threads share link resolves to a post without fetching unrelated sites
+  ---
+  duration_ms: 0.495081
+  type: 'test'
+  ...
+# Subtest: Threads redirects to other domains are blocked
+ok 100 - Threads redirects to other domains are blocked
+  ---
+  duration_ms: 0.295163
+  type: 'test'
+  ...
+# Subtest: Threads OG video marks a candidate but never exposes video download URL
+ok 101 - Threads OG video marks a candidate but never exposes video download URL
+  ---
+  duration_ms: 0.317157
+  type: 'test'
+  ...
+# Subtest: extract every photo in an imagePost from TikTok hydration JSON
+ok 102 - extract every photo in an imagePost from TikTok hydration JSON
+  ---
+  duration_ms: 1.99651
+  type: 'test'
+  ...
+# Subtest: reject invalid and duplicated source image links
+ok 103 - reject invalid and duplicated source image links
+  ---
+  duration_ms: 1.244654
+  type: 'test'
+  ...
+# Subtest: missing JSON does not invent album photos
+ok 104 - missing JSON does not invent album photos
+  ---
+  duration_ms: 1.576885
+  type: 'test'
+  ...
+# Subtest: displayImage-only photo never pretends to be a source image
+ok 105 - displayImage-only photo never pretends to be a source image
+  ---
+  duration_ms: 0.504301
+  type: 'test'
+  ...
+# Subtest: resolve short URL into video path and strip tracking query
+ok 106 - resolve short URL into video path and strip tracking query
+  ---
+  duration_ms: 1.32778
+  type: 'test'
+  ...
+# Subtest: allow photo redirect
+ok 107 - allow photo redirect
+  ---
+  duration_ms: 0.309419
+  type: 'test'
+  ...
+# Subtest: reject redirect to untrusted host or HTTP
+ok 108 - reject redirect to untrusted host or HTTP
+  ---
+  duration_ms: 0.331214
+  type: 'test'
+  ...
+# Subtest: preserve normal video URL
+ok 109 - preserve normal video URL
+  ---
+  duration_ms: 1.359639
+  type: 'test'
+  ...
+# Subtest: parser ranks bitrateInfo by resolution, keeps playAddr, never returns downloadAddr
+ok 110 - parser ranks bitrateInfo by resolution, keeps playAddr, never returns downloadAddr
+  ---
+  duration_ms: 2.275737
+  type: 'test'
+  ...
+# Subtest: parser reports removed/private items and photo posts
+ok 111 - parser reports removed/private items and photo posts
+  ---
+  duration_ms: 0.524107
+  type: 'test'
+  ...
+# Subtest: download forwards the page cookies and referer, skips oversized and non-MP4 sources
+ok 112 - download forwards the page cookies and referer, skips oversized and non-MP4 sources
+  ---
+  duration_ms: 24.392162
+  type: 'test'
+  ...
+# Subtest: redirects to hosts outside the TikTok CDN are refused before being requested
+ok 113 - redirects to hosts outside the TikTok CDN are refused before being requested
+  ---
+  duration_ms: 1.353544
+  type: 'test'
+  ...
+# Subtest: captcha page and non-video URLs give clear errors
+ok 114 - captcha page and non-video URLs give clear errors
+  ---
+  duration_ms: 1.170385
+  type: 'test'
+  ...
+# Subtest: prepareVideoDownload falls back to the web path when yt-dlp is restricted, and keeps the yt-dlp error code otherwise
+ok 115 - prepareVideoDownload falls back to the web path when yt-dlp is restricted, and keeps the yt-dlp error code otherwise
+  ---
+  duration_ms: 0.886455
+  type: 'test'
+  ...
+# Subtest: two parallel calls, ordered MP4 zip
+ok 116 - two parallel calls, ordered MP4 zip
+  ---
+  duration_ms: 4.320733
+  type: 'test'
+  ...
+# Subtest: isolates exceptions, false MP4 and invalid host
+ok 117 - isolates exceptions, false MP4 and invalid host
+  ---
+  duration_ms: 0.651063
+  type: 'test'
+  ...
+# Subtest: duplicate address, identical data and odd tail
+ok 118 - duplicate address, identical data and odd tail
+  ---
+  duration_ms: 0.788186
+  type: 'test'
+  ...
+# Subtest: reserve slots before resolution and release on failure
+ok 119 - reserve slots before resolution and release on failure
+  ---
+  duration_ms: 0.908774
+  type: 'test'
+  ...
+# Subtest: HTTP invalid or unavailable groups return no archive
+ok 120 - HTTP invalid or unavailable groups return no archive
+  ---
+  duration_ms: 42.670107
+  type: 'test'
+  ...
+# Subtest: rank highest clean format, ignoring watermarked 4K and audio
+ok 121 - rank highest clean format, ignoring watermarked 4K and audio
+  ---
+  duration_ms: 1.537051
+  type: 'test'
+  ...
+# Subtest: metadata without explicit no-watermark evidence must be rejected
+ok 122 - metadata without explicit no-watermark evidence must be rejected
+  ---
+  duration_ms: 0.968729
+  type: 'test'
+  ...
+# Subtest: clean video download selects 1080p mp4 and fixed file name
+ok 123 - clean video download selects 1080p mp4 and fixed file name
+  ---
+  duration_ms: 9.751165
+  type: 'test'
+  ...
+# Subtest: do not download when metadata is watermarked only
+ok 124 - do not download when metadata is watermarked only
+  ---
+  duration_ms: 0.540658
+  type: 'test'
+  ...
+# Subtest: photo links are never passed to yt-dlp
+ok 125 - photo links are never passed to yt-dlp
+  ---
+  duration_ms: 0.292564
+  type: 'test'
+  ...
+# Subtest: explicit no-watermark metadata flag is sufficient without format name
+ok 126 - explicit no-watermark metadata flag is sufficient without format name
+  ---
+  duration_ms: 0.213718
+  type: 'test'
+  ...
+# Subtest: an explicit watermark flag cannot be overridden by a format name
+ok 127 - an explicit watermark flag cannot be overridden by a format name
+  ---
+  duration_ms: 0.22827
+  type: 'test'
+  ...
+# Subtest: TikTok play_addr sources are eligible without explicit watermark labels
+ok 128 - TikTok play_addr sources are eligible without explicit watermark labels
+  ---
+  duration_ms: 0.161929
+  type: 'test'
+  ...
+# Subtest: Never select known-watermarked TikTok download address
+ok 129 - Never select known-watermarked TikTok download address
+  ---
+  duration_ms: 0.397047
+  type: 'test'
+  ...
+# Subtest: Do not mistake download_addr for playback even if called clean
+ok 130 - Do not mistake download_addr for playback even if called clean
+  ---
+  duration_ms: 0.428815
+  type: 'test'
+  ...
+# Subtest: real TikTok 720p bytevc1 bitrateInfo formats without notes are eligible
+ok 131 - real TikTok 720p bytevc1 bitrateInfo formats without notes are eligible
+  ---
+  duration_ms: 0.211039
+  type: 'test'
+  ...
+# Subtest: watermarked bitrateInfo variants stay excluded
+ok 132 - watermarked bitrateInfo variants stay excluded
+  ---
+  duration_ms: 0.089711
+  type: 'test'
+  ...
+1..132
+# tests 132
+# suites 0
+# pass 132
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1712.900997

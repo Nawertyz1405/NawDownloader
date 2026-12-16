@@ -1,4 +1,4 @@
-import {inspectSocialMedia} from './social-inspect.mjs';
+import {inspectSocialMedia,GENERIC_VIDEO_PLATFORMS} from './social-inspect.mjs';
 import { inspectDouyinSharePage } from './douyin-share.mjs';
 import { resolveShareLink } from './share-links.mjs';
 import { inspectDouyinPhotos } from './douyin-photos.mjs';
@@ -12,7 +12,12 @@ export function downloadOptions(snapshot){
   return resolved?{resolve:async()=>resolved}:{};
 }
 export async function inspectMedia(inputUrl, platform) {
-  if (['facebook','instagram','threads'].includes(platform)) return inspectSocialMedia(inputUrl,platform);
+  if (platform==='youtube') {
+    // Not supported on purpose: YouTube's terms forbid downloading and its streams require defeating
+    // technical protections (signature/PO token). See docs/ARCHITECTURE.md.
+    return {ok:false,error:'PLATFORM_NOT_SUPPORTED',message:'YouTube không được hỗ trợ (điều khoản YouTube không cho phép tải xuống).'};
+  }
+  if (['instagram','threads',...GENERIC_VIDEO_PLATFORMS].includes(platform)) return inspectSocialMedia(inputUrl,platform);
   if (!['tiktok','douyin'].includes(platform)) {
     return {ok:false,error:'INSPECTOR_NOT_CONFIGURED',message:'Nền tảng này chưa được tích hợp bộ phân tích.'};
   }

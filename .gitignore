@@ -6,3 +6,5 @@ node_modules/
 
 *.shortcut
 __pycache__/
+.wrangler/
+!docs/evidence/**

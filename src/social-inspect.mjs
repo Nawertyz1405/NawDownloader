@@ -4,8 +4,15 @@ import {summarizeFormats} from './formats.mjs';
 const socialHosts={
  facebook:new Set(['facebook.com','www.facebook.com','m.facebook.com','fb.watch']),
  instagram:new Set(['instagram.com','www.instagram.com']),
- threads:new Set(['threads.net','www.threads.net','threads.com','www.threads.com'])
+ threads:new Set(['threads.net','www.threads.net','threads.com','www.threads.com']),
+ // yt-dlp based, no platform watermark: public video posts (experimental, Render backend only)
+ x:new Set(['x.com','www.x.com','twitter.com','www.twitter.com']),
+ pinterest:new Set(['pinterest.com','www.pinterest.com','pin.it']),
+ xiaohongshu:new Set(['xiaohongshu.com','www.xiaohongshu.com','xhslink.com']),
+ snapchat:new Set(['snapchat.com','www.snapchat.com']),
+ bilibili:new Set(['bilibili.com','www.bilibili.com','b23.tv'])
 };
+export const GENERIC_VIDEO_PLATFORMS=['facebook','x','pinterest','xiaohongshu','snapchat','bilibili'];
 const validHttps=s=>{try{const u=new URL(s);return u.protocol==='https:' && !u.username && !u.password}catch{return false}};
 export function validateSocialUrl(input,platform){
  let u;try{u=new URL(input)}catch{return null}
@@ -62,9 +69,16 @@ export async function inspectSocialMedia(url,platform,extractor){
  if(!extract){try{({default:extract}=await import('youtube-dl-exec'))}
    catch{return {ok:false,platform,error:'EXTRACTOR_UNAVAILABLE'}}}
  try{
-  const metadata=await extract(u.origin+u.pathname,{dumpSingleJson:true,skipDownload:true,noWarnings:true,
+  const target=GENERIC_VIDEO_PLATFORMS.includes(platform)&&platform!=='facebook'?u.origin+u.pathname+(platform==='bilibili'&&u.searchParams.get('p')?'?p='+encodeURIComponent(u.searchParams.get('p')):''):u.origin+u.pathname;
+  const metadata=await extract(target,{dumpSingleJson:true,skipDownload:true,noWarnings:true,
    noPlaylist:true,noCacheDir:true,ignoreErrors:false},{timeout:25000,maxBuffer:5*1024*1024});
   const result=normalizeSocialMetadata(metadata,platform);
+  if(result.ok&&GENERIC_VIDEO_PLATFORMS.includes(platform)){
+   // No platform watermark on these sites: a public video is downloadable through /api/download/video.
+   for(const item of result.items)if(item.kind==='video')item.downloadable=true;
+   result.downloadReady=result.items.some(x=>x.downloadable);
+   if(result.downloadReady)result.message='Đã phân tích video công khai. Có thể tải MP4 (tối đa 35 MB, 10 phút).';
+  }
   return result.ok?result:{ok:false,platform,error:'SOCIAL_MEDIA_NOT_FOUND',message:'Không tìm thấy media trong bài đăng công khai.'};
  }catch(e){
   const detail=String(e?.stderr||e?.message||'');

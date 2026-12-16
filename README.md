@@ -4,6 +4,9 @@ Công cụ xem trước và tải nội dung công khai mà người dùng có q
 
 - [Mở Naw Downloader](https://naw-downloader-api.onrender.com/preview)
 - [Kiểm tra máy chủ](https://naw-downloader-api.onrender.com/health)
+- Edge Cloudflare (staging, phía trước Render): https://naw-downloader-edge.<account>.workers.dev/preview – xem [cloudflare/](cloudflare/)
+
+> **0.7.0** (mã nguồn này): tải video TikTok không phụ thuộc yt-dlp, M4A không cần ffmpeg, tải video Facebook/X/Pinterest/Xiaohongshu/Snapchat/Bilibili, giới hạn tần suất, chặn route chẩn đoán, ZIP nhanh hơn 78 lần, giao diện mới. Render production vẫn chạy 0.6.0 cho tới khi được duyệt chuyển đổi. Hồ sơ: [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md), [docs/](docs/).
 
 ## Tải nhiều video trên iPhone
 
@@ -61,6 +64,8 @@ Chạy `python3 ios/build.py` để tạo bản chưa ký, `python3 -m unittest 
 | POST | /api/download/audio | Tách âm thanh M4A |
 | POST | /api/resolve | Endpoint cũ, chưa hỗ trợ tải trực tiếp |
 
+Từ 0.7.0: mỗi IP tối đa 20 yêu cầu phân tích và 12 yêu cầu tải mỗi phút (vượt → 429, `Retry-After: 60`). `/api/diagnostic/*` chỉ bật khi đặt `ENABLE_DIAGNOSTIC_ROUTES=1`. YouTube trả `PLATFORM_NOT_SUPPORTED`.
+
 `POST /api/download/videos` nhận JSON với trường `urls` là chuỗi một hoặc hai URL TikTok/Douyin công khai, phân cách bằng ký tự xuống dòng. Ứng dụng chia danh sách dài thành từng cặp. Máy chủ xử lý tối đa hai video đồng thời và trả ZIP gồm các MP4 hợp lệ, kèm số tệp trong `X-Video-Count`. Nếu cả nhóm lỗi hoặc dịch vụ đang bận, phản hồi là JSON với `ok=false`. Chỉ tải nội dung bạn có quyền lưu.
 
 Các yêu cầu POST còn lại nhận JSON có trường `url`. Chỉ dùng ảnh gốc đã được kiểm tra. Khả năng lấy nội dung phụ thuộc vào nền tảng và quyền truy cập. Không gửi mật khẩu, cookie hoặc token mạng xã hội tới máy chủ. Không hỗ trợ truy cập nội dung riêng tư hoặc vượt cơ chế bảo vệ.
@@ -68,6 +73,15 @@ Các yêu cầu POST còn lại nhận JSON có trường `url`. Chỉ dùng ả
 ## Kiểm thử
 
 `npm test` chạy các kiểm thử Node.js trong `tests/`. Các bộ kiểm thử giả lập upstream không chứng minh rằng mọi liên kết thật đều tải được. Kiểm tra thêm trên Safari/iOS với nội dung được phép tải; iOS có thể yêu cầu xác nhận lưu ảnh trong bảng chia sẻ.
+
+## Cấu hình
+| Biến | Ý nghĩa |
+|---|---|
+| `ENABLE_DIAGNOSTIC_ROUTES=1` | Bật route chẩn đoán |
+| `TIKTOK_VIDEO_ORDER=web-first` | Ưu tiên đường web trước yt-dlp cho video TikTok |
+| `NAW_API_BASE` | API base khi build Phím tắt (https, kết thúc `/api/`) |
+
+Đo CPU: `node scripts/cpu-bench.mjs`. Kiểm thử edge: `bash cloudflare/run-edge-integration.sh`.
 
 ## Giới hạn
 

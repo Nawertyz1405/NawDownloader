@@ -1,0 +1,11 @@
+html bytes 1031907
+parse TikTok hydration page (1.2 MB)             2.10 ms CPU/op
+ZIP (CRC32) of 2 × 20 MB videos                  22.11 ms CPU/op
+ZIP of 3 × 400 KB photos                         0.41 ms CPU/op
+M4A remux of fixture (14680 B)                   0.48 ms CPU/op
+--- baseline (bit-by-bit CRC32) ---
+html bytes 1031907
+parse TikTok hydration page (1.2 MB)             2.51 ms CPU/op
+ZIP (CRC32) of 2 × 20 MB videos                  1721.94 ms CPU/op
+ZIP of 3 × 400 KB photos                         63.83 ms CPU/op
+M4A remux of 60 s 720x1280 MP4 (8568397 B)       3.23 ms CPU/op
