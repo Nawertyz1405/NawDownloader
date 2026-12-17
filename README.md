@@ -4,6 +4,14 @@ Công cụ xem trước và tải video, ảnh, âm thanh công khai (TikTok, Do
 
 **Dùng ngay:** https://naw-downloader-api.onrender.com/preview · **Phím tắt iPhone:** [NawDownloader-signed.shortcut](https://github.com/Nawertyz1405/NawDownloader/releases/download/ios-v0.1.0-beta.5/NawDownloader-signed.shortcut)
 
+## Dự án dùng để làm gì
+
+Người làm nội dung hay cần lưu lại video, ảnh công khai (của chính mình hoặc được phép dùng) từ TikTok, Douyin… để biên tập, nhưng thao tác trên điện thoại rất mất thời gian. Naw Downloader:
+
+- Xem trước và tải video, ảnh gốc hoặc chỉ lấy âm thanh M4A.
+- Trên iPhone: gom nhiều link rồi tải hàng loạt vào thư viện Ảnh bằng một phím tắt.
+- Không yêu cầu đăng nhập hay mật khẩu mạng xã hội; không tải nội dung riêng tư.
+
 ## Cài và chạy
 
 Cần Node.js 22 trở lên.
