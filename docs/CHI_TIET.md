@@ -6,9 +6,9 @@ Công cụ xem trước và tải nội dung công khai mà người dùng có q
 
 - [Mở Naw Downloader](https://naw-downloader-api.onrender.com/preview)
 - [Kiểm tra máy chủ](https://naw-downloader-api.onrender.com/health)
-- Edge Cloudflare (staging, phía trước Render): https://naw-downloader.pages.dev/preview – xem [cloudflare/](cloudflare/)
+- Edge Cloudflare (staging, phía trước Render): https://naw-downloader.pages.dev/preview – xem [cloudflare/](../cloudflare/)
 
-> **0.7.0** (mã nguồn này): tải video TikTok không phụ thuộc yt-dlp, M4A không cần ffmpeg, tải video Facebook/X/Pinterest/Xiaohongshu/Snapchat/Bilibili, giới hạn tần suất, chặn route chẩn đoán, ZIP nhanh hơn 78 lần, giao diện mới. Render production vẫn chạy 0.6.0 cho tới khi được duyệt chuyển đổi. Hồ sơ: [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md), [docs/](docs/).
+> **0.7.0** (mã nguồn này): tải video TikTok không phụ thuộc yt-dlp, M4A không cần ffmpeg, tải video Facebook/X/Pinterest/Xiaohongshu/Snapchat/Bilibili, giới hạn tần suất, chặn route chẩn đoán, ZIP nhanh hơn 78 lần, giao diện mới. Render production vẫn chạy 0.6.0 cho tới khi được duyệt chuyển đổi. Hồ sơ: [ACCEPTANCE_REPORT.md](../ACCEPTANCE_REPORT.md), [docs/]().
 
 ## Kết quả kiểm thử (17/12/2026)
 
@@ -18,7 +18,7 @@ Công cụ xem trước và tải nội dung công khai mà người dùng có q
 | Edge Cloudflare gọi TikTok/Douyin từ Workers | truy cập được |
 | Render production | vẫn chạy 0.6.0 cho tới khi chủ dự án duyệt nâng cấp; commit 0.7.0 có `[skip render]` |
 
-Chi tiết và hạng mục còn mở: [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md).
+Chi tiết và hạng mục còn mở: [ACCEPTANCE_REPORT.md](../ACCEPTANCE_REPORT.md).
 
 ## Tải nhiều video trên iPhone
 
@@ -34,7 +34,7 @@ Hàng đợi dùng bảng nhớ tạm cục bộ trên iPhone. Thao tác gom đ�
 
 Mỗi lần gửi tối đa hai URL đến Render. Hai video trong nhóm được xử lý đồng thời, các nhóm chạy lần lượt. Một link lỗi không chặn video còn lại. Phím tắt chỉ đếm sau tác vụ lưu, không đọc lại thư viện Ảnh. Mất kết nối, từ chối quyền hoặc iOS ngừng chạy nền có thể làm gián đoạn lượt tải. Nên giữ Phím tắt mở trong khi tải danh sách dài.
 
-[Hướng dẫn và mã nguồn iOS](ios/) · [Kết quả kiểm thử](QA_IOS.md)
+[Hướng dẫn và mã nguồn iOS](../ios/) · [Kết quả kiểm thử](../QA_IOS.md)
 
 ## Chạy trên máy
 
@@ -59,7 +59,7 @@ Mở http://localhost:3000/preview. Khi triển khai Render, dùng build command
 
 Chạy `python3 ios/build.py` để tạo bản chưa ký, `python3 -m unittest discover -s ios` để kiểm tra cấu trúc và `node --test` để kiểm tra backend. Trên máy Mac tin cậy có Python 3, Shortcuts và iCloud đã đăng nhập, chạy `bash ios/sign.sh`. Tệp đầu ra chỉ được chuyển từ thư mục tạm khi lệnh Apple thành công, tệp có dữ liệu và có đầu AEA1. Không đưa thông tin đăng nhập lên GitHub.
 
-[Quy trình ký](.github/workflows/naw-ios.yml) thử ký trên macOS khi chạy thủ công. Chỉ khi bước ký thành công mới tạo GitHub prerelease. [Báo cáo và giới hạn](QA_IOS.md).
+[Quy trình ký](../.github/workflows/naw-ios.yml) thử ký trên macOS khi chạy thủ công. Chỉ khi bước ký thành công mới tạo GitHub prerelease. [Báo cáo và giới hạn](../QA_IOS.md).
 
 ## API
 
