@@ -1,5 +1,7 @@
 # Naw Downloader
 
+[![Tests](https://github.com/Nawertyz1405/NawDownloader/actions/workflows/test.yml/badge.svg)](https://github.com/Nawertyz1405/NawDownloader/actions/workflows/test.yml)
+
 Công cụ xem trước và tải nội dung công khai mà người dùng có quyền lưu. Website và phím tắt iOS sử dụng chung API Render.
 
 - [Mở Naw Downloader](https://naw-downloader-api.onrender.com/preview)
@@ -7,6 +9,16 @@ Công cụ xem trước và tải nội dung công khai mà người dùng có q
 - Edge Cloudflare (staging, phía trước Render): https://naw-downloader.pages.dev/preview – xem [cloudflare/](cloudflare/)
 
 > **0.7.0** (mã nguồn này): tải video TikTok không phụ thuộc yt-dlp, M4A không cần ffmpeg, tải video Facebook/X/Pinterest/Xiaohongshu/Snapchat/Bilibili, giới hạn tần suất, chặn route chẩn đoán, ZIP nhanh hơn 78 lần, giao diện mới. Render production vẫn chạy 0.6.0 cho tới khi được duyệt chuyển đổi. Hồ sơ: [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md), [docs/](docs/).
+
+## Kết quả kiểm thử (17/12/2026)
+
+| Hạng mục | Kết quả |
+|---|---|
+| Kiểm thử Node.js (`npm test`) | 132/132 PASS |
+| Edge Cloudflare gọi TikTok/Douyin từ Workers | truy cập được |
+| Render production | vẫn chạy 0.6.0 cho tới khi chủ dự án duyệt nâng cấp; commit 0.7.0 có `[skip render]` |
+
+Chi tiết và hạng mục còn mở: [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md).
 
 ## Tải nhiều video trên iPhone
 
@@ -86,3 +98,7 @@ Các yêu cầu POST còn lại nhận JSON có trường `url`. Chỉ dùng ả
 ## Giới hạn
 
 Render Free có thể khởi động chậm sau thời gian không hoạt động. Một số nền tảng giới hạn truy cập từ máy chủ. Không đảm bảo tất cả URL, định dạng hoặc chất lượng đều khả dụng.
+
+## Tác giả
+
+Nawertyz1405.
