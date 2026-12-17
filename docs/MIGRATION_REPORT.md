@@ -10,5 +10,5 @@
 ## Kế hoạch chuyển đổi (chờ đồng ý)
 1. Deploy 0.7.0 lên Render (service hiện có). Rollback: redeploy commit cũ trên Render.
 2. Chạy lại `docs/TEST_REPORT.md` §3 trên production + thử iPhone thật.
-3. Build Phím tắt với `NAW_API_BASE=https://naw-downloader-edge.<account>.workers.dev/api/` (hoặc tên miền riêng), ký, phát hành beta.
+3. Build Phím tắt với `NAW_API_BASE=https://naw-downloader.pages.dev/api/` (hoặc tên miền riêng), ký, phát hành beta.
 4. Theo dõi 429/502 qua Workers Observability một tuần, sau đó mới coi edge là cổng chính.

@@ -18,5 +18,5 @@ bash run-edge-integration.sh        # backend thật + wrangler dev, 8 kiểm tr
 npm run deploy                      # cần đăng nhập wrangler / CLOUDFLARE_API_TOKEN
 ```
 
-URL đang chạy (staging edge, 17/12/2026): https://naw-downloader-edge.<account>.workers.dev – minh chứng tại `docs/evidence/remote/`.
+URL đang chạy (staging edge, 17/12/2026): https://naw-downloader.pages.dev – minh chứng tại `docs/evidence/remote/`.
 Phím tắt iOS vẫn gọi Render trực tiếp; đổi sang edge là quyết định chuyển đổi production của chủ dự án.

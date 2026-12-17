@@ -2,7 +2,7 @@
   "recordedAt": "2026-12-17",
   "method": "Cloudflare API via the Cloudflare connector (PUT /accounts/{id}/workers/scripts/naw-downloader-edge, multipart module upload)",
   "worker": "naw-downloader-edge",
-  "url": "https://naw-downloader-edge.<account>.workers.dev",
+  "url": "https://naw-downloader.pages.dev",
   "bundle": {
     "bytes": 25360,
     "sha256": "b1b1d7b17a2b49688cbbedf6f692172478e4b2edab40e41913e6ee2ca42985a7",

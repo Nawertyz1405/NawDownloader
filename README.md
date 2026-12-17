@@ -4,7 +4,7 @@ Công cụ xem trước và tải nội dung công khai mà người dùng có q
 
 - [Mở Naw Downloader](https://naw-downloader-api.onrender.com/preview)
 - [Kiểm tra máy chủ](https://naw-downloader-api.onrender.com/health)
-- Edge Cloudflare (staging, phía trước Render): https://naw-downloader-edge.<account>.workers.dev/preview – xem [cloudflare/](cloudflare/)
+- Edge Cloudflare (staging, phía trước Render): https://naw-downloader.pages.dev/preview – xem [cloudflare/](cloudflare/)
 
 > **0.7.0** (mã nguồn này): tải video TikTok không phụ thuộc yt-dlp, M4A không cần ffmpeg, tải video Facebook/X/Pinterest/Xiaohongshu/Snapchat/Bilibili, giới hạn tần suất, chặn route chẩn đoán, ZIP nhanh hơn 78 lần, giao diện mới. Render production vẫn chạy 0.6.0 cho tới khi được duyệt chuyển đổi. Hồ sơ: [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md), [docs/](docs/).
 
